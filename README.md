@@ -160,13 +160,15 @@ The application is organized into separate Django applications and supporting di
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/shalom-m-vishal/Nissi-Engineering-Solution-Technical-Assessment.git
 ```
 
 ### Step 2: Navigate to the Task 2 Project Folder
 
 ```bash
-cd <TASK2_PROJECT_FOLDER>
+cd Nissi-Engineering-Solution-Technical-Assessment/Task2_GuestHM
+
+
 ```
 
 ### Step 3: Create a Virtual Environment
