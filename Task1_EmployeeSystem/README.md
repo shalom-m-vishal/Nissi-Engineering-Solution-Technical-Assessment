@@ -75,13 +75,13 @@ Task1_EmployeeSystem/
 ### 1. Clone the Repository
 
 ``` bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/shalom-m-vishal/Nissi-Engineering-Solution-Technical-Assessment.git
 ```
 
 ### 2. Navigate to the Project Directory
 
 ``` bash
-cd Task1_EmployeeSystem
+cd Nissi-Engineering-Solution-Technical-Assessment/Task1_EmployeeSystem
 ```
 
 ### 3. Create a Virtual Environment
