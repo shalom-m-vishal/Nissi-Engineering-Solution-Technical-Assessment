@@ -102,8 +102,8 @@ additional files and modules.*
 ### 1. Clone or download the project
 
 ``` bash
-git clone <your-repository-url>
-cd Task2_GuestHM
+git clone https://github.com/shalom-m-vishal/Nissi-Engineering-Solution-Technical-Assessment.git
+cd Nissi-Engineering-Solution-Technical-Assessment/Task2_GuestHM
 ```
 
 If you received the project as a ZIP file, extract it and open the
