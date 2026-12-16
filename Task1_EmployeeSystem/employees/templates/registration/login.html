@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Login | EMS Portal</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <h1>Administrator Login</h1>
+
+            <p>Employee Management & Access Control System</p>
+
+            {% if form.errors %}
+                <div class="error-message">
+                    Invalid username or password. Please try again.
+                </div>
+            {% endif %}
+
+            {% if next %}
+                {% if user.is_authenticated %}
+                    <div class="error-message">
+                        Your account does not have permission to access this page.
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter administrator username"
+                    autocomplete="username"
+                    required
+                    autofocus
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <p style="margin-top: 22px; margin-bottom: 0; font-size: 12px;">
+                Authorized Administrators Only
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

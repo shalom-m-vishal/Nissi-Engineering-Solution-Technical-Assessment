@@ -1,0 +1,226 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Issue History</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+    <style>
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .response-box {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 12px;
+            border-radius: 5px;
+            min-width: 180px;
+        }
+
+        .history-box {
+            min-width: 220px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 6px;
+        }
+
+        .history-entry {
+            border-left: 3px solid #2563eb;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+        }
+
+        .history-entry p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+        .history-link {
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .issue-description {
+            max-width: 220px;
+            white-space: normal;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Guest House</h2>
+
+    <p class="sidebar-subtitle">Employee Portal</p>
+
+    <a href="{% url 'user_dashboard' %}">Dashboard</a>
+    <a href="{% url 'raise_issue' %}">Raise Issue</a>
+    <a class="active" href="{% url 'issue_history' %}">Issue History</a>
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="section">
+
+        <h2>My Issue History</h2>
+
+        <p style="margin: 12px 0 20px; color: #64748b;">
+            Track your complaints, administrative updates and HR responses.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Issue ID</th>
+                        <th>Category</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Reported Date</th>
+                        <th>Current Status</th>
+                        <th>HR Response</th>
+                        <th>Status History</th>
+                        <th>Photograph</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for issue in issues %}
+
+                    <tr>
+
+                        <td>ISSUE-{{ issue.id }}</td>
+
+                        <td>{{ issue.category }}</td>
+
+                        <td>{{ issue.title }}</td>
+
+                        <td class="issue-description">
+                            {{ issue.description }}
+                        </td>
+
+                        <td>
+                            {{ issue.reported_at|date:"d-m-Y h:i A" }}
+                        </td>
+
+                        <td>
+                            <span class="status-badge">
+                                {{ issue.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if issue.hr_response %}
+                                <div class="response-box">
+                                    {{ issue.hr_response }}
+                                </div>
+                            {% else %}
+                                Awaiting response
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <div class="history-box">
+
+                                {% for record in issue.status_history.all %}
+
+                                    <div class="history-entry">
+
+                                        <p>
+                                            <strong>From:</strong>
+                                            {{ record.previous_status }}
+                                        </p>
+
+                                        <p>
+                                            <strong>To:</strong>
+                                            {{ record.new_status }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Remarks:</strong>
+                                            {{ record.remarks|default:"No remarks" }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Updated:</strong>
+                                            {{ record.updated_at|date:"d-m-Y h:i A" }}
+                                        </p>
+
+                                    </div>
+
+                                {% empty %}
+
+                                    <p>No status updates yet.</p>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            {% if issue.photograph %}
+                                <a href="{{ issue.photograph.url }}"
+                                   target="_blank"
+                                   class="history-link">
+                                    View Photo
+                                </a>
+                            {% else %}
+                                Not Uploaded
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="9">
+                            You have not submitted any complaints.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <a href="{% url 'raise_issue' %}">
+            Raise New Issue
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

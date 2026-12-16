@@ -1,0 +1,189 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/employee.css' %}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>GUEST HOUSE</h2>
+    <p class="subtitle">Administration Panel</p>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+
+    <a class="active" href="{% url 'employee_list' %}">
+        User Management
+    </a>
+
+    <a href="{% url 'bed_list' %}">Bed Management</a>
+
+    <a href="{% url 'washing_machine_list' %}">
+        Washing Machines
+    </a>
+
+    <a href="{% url 'cleaning_schedule_list' %}">
+        Cleaning Management
+    </a>
+
+    <a href="{% url 'admin_issue_list' %}">
+        Issue Management
+    </a>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="employee-header">
+
+        <div>
+            <h2>Employee Management</h2>
+            <p>Manage registered employee accounts.</p>
+        </div>
+
+        <a href="{% url 'employee_add' %}" class="add-button">
+            + Add Employee
+        </a>
+
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="employee-section">
+
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name, ID, department or email"
+                value="{{ search }}"
+            >
+
+            <button type="submit">Search</button>
+
+            <a href="{% url 'employee_list' %}">Clear</a>
+
+        </form>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for employee in employees %}
+
+                    <tr>
+
+                        <td>
+                            {{ employee.employee_profile.employee_id }}
+                        </td>
+
+                        <td>
+                            {{ employee.first_name }} {{ employee.last_name }}
+                        </td>
+
+                        <td>
+                            {{ employee.employee_profile.department }}
+                        </td>
+
+                        <td>{{ employee.email }}</td>
+
+                        <td>
+                            {{ employee.employee_profile.mobile_number }}
+                        </td>
+
+                        <td>
+                            {% if employee.is_active %}
+                                <span class="active-status">Active</span>
+                            {% else %}
+                                <span class="inactive-status">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="actions">
+
+                            <a
+                                href="{% url 'employee_edit' employee.id %}"
+                                class="edit-button"
+                            >
+                                Edit
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{% url 'employee_toggle_status' employee.id %}"
+                                onsubmit="return confirm('Are you sure you want to change this account status?');"
+                            >
+
+                                {% csrf_token %}
+
+                                {% if employee.is_active %}
+                                    <button type="submit" class="deactivate-button">
+                                        Deactivate
+                                    </button>
+                                {% else %}
+                                    <button type="submit" class="activate-button">
+                                        Activate
+                                    </button>
+                                {% endif %}
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7">
+                            No employee records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

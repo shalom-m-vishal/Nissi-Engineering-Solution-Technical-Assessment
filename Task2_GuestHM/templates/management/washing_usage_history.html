@@ -1,0 +1,116 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Washing Machine Usage History</title>
+
+    <link rel="stylesheet" href="{% static 'css/washing.css' %}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Guest House</h2>
+    <p>Admin Panel</p>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'employee_list' %}">User Management</a>
+    <a href="{% url 'bed_list' %}">Bed Management</a>
+    <a href="{% url 'washing_machine_list' %}">Washing Machines</a>
+    <a href="{% url 'cleaning_schedule_list' %}">Cleaning Management</a>
+    <a href="{% url 'admin_issue_list' %}">Issue Management</a>
+    <a href="{% url 'washing_usage_history' %}" class="active">Usage History</a>
+
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+
+        <div>
+            <h1>Washing Machine Usage History</h1>
+            <p>View employee washing machine activity.</p>
+        </div>
+
+        <a href="{% url 'washing_machine_list' %}" class="cancel-btn">
+            Back to Machines
+        </a>
+
+    </div>
+
+    <div class="table-container">
+
+        <h2>Usage Records</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Machine</th>
+                    <th>Machine Number</th>
+                    <th>Employee</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in usage_records %}
+
+                <tr>
+
+                    <td>{{ record.machine.machine_name }}</td>
+
+                    <td>{{ record.machine.machine_number }}</td>
+
+                    <td>
+                        {{ record.user.get_full_name|default:record.user.username|default:"Unknown" }}
+                    </td>
+
+                    <td>
+                        {{ record.start_time|date:"d M Y, h:i A" }}
+                    </td>
+
+                    <td>
+                        {{ record.end_time|date:"d M Y, h:i A"|default:"Currently In Use" }}
+                    </td>
+
+                    <td>
+                        {% if record.end_time %}
+                            {{ record.end_time|timeuntil:record.start_time }}
+                        {% else %}
+                            Ongoing
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="empty">
+                        No washing machine usage records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

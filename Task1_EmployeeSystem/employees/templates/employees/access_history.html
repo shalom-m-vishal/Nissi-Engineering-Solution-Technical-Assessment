@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access History</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Employee System</h2>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'employee_list' %}">Employees</a>
+            <a href="{% url 'add_employee' %}">Add Employee</a>
+            <a href="{% url 'access_control' %}">Access Control</a>
+            <a href="{% url 'access_history' %}" class="active">Access History</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Access History</h1>
+        <p>View and monitor all employee access attempts.</p>
+
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search employee, RFID or device ID"
+                value="{{ search }}"
+            >
+
+            <select name="result">
+                <option value="">All Results</option>
+                <option value="ALLOWED"
+                    {% if result_filter == 'ALLOWED' %}selected{% endif %}>
+                    Allowed
+                </option>
+                <option value="DENIED"
+                    {% if result_filter == 'DENIED' %}selected{% endif %}>
+                    Denied
+                </option>
+            </select>
+
+            <button type="submit">Filter</button>
+
+            <a href="{% url 'access_history' %}">Reset</a>
+
+        </form>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Employee ID</th>
+                        <th>Attempted RFID</th>
+                        <th>Device ID</th>
+                        <th>Device Name</th>
+                        <th>Result</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>
+                            {% if log.employee %}
+                                {{ log.employee.name }}
+                            {% else %}
+                                Unknown RFID
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if log.employee %}
+                                {{ log.employee.employee_id }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>{{ log.attempted_rfid|default:"-" }}</td>
+                        <td>{{ log.device_id|default:"-" }}</td>
+                        <td>{{ log.device_name }}</td>
+
+                        <td>
+                            {% if log.result == 'ALLOWED' %}
+                                <span class="status allowed">ALLOWED</span>
+                            {% else %}
+                                <span class="status denied">DENIED</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ log.timestamp|date:"d M Y, h:i A" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">No access records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

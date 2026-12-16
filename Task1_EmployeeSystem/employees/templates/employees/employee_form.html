@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | EMS</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>EMS Portal</h2>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'employee_list' %}">Employees</a>
+            <a href="{% url 'add_employee' %}" class="active">Add Employee</a>
+            <a href="{% url 'access_control' %}">Access Control</a>
+            <a href="{% url 'access_history' %}">Access History</a>
+        </nav>
+        <div class="sidebar-footer">Employee Management System</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>{{ title }}</h1>
+                <p>Enter employee and device information.</p>
+            </div>
+            <a href="{% url 'employee_list' %}" class="back-btn">
+                Back to Employees
+            </a>
+        </header>
+
+        <section class="form-section">
+
+            <h2>Employee Information</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="error-message">
+                        Please correct the errors below.
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small>{{ field.help_text }}</small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">
+                        Save Employee
+                    </button>
+
+                    <a href="{% url 'employee_list' %}" class="cancel-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

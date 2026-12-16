@@ -1,0 +1,522 @@
+
+/* ==============================
+   GLOBAL STYLES
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+    display: block;
+}
+
+/* ==============================
+   SIDEBAR
+================================ */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    height: 100vh;
+    background: #172554;
+    color: white;
+    padding: 28px 18px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.sidebar p {
+    color: #cbd5e1;
+    margin-bottom: 30px;
+    font-size: 13px;
+}
+
+.sidebar a {
+    display: block;
+    width: 100%;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.sidebar .logout {
+    margin-top: 35px;
+    background: #991b1b;
+    color: white;
+}
+
+.sidebar .logout:hover {
+    background: #dc2626;
+}
+
+/* ==============================
+   MAIN CONTENT
+================================ */
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    padding: 35px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.container h1 {
+    color: #172554;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.container > p {
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+/* ==============================
+   FILTER FORM
+================================ */
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 22px;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.filter-form input,
+.filter-form select {
+    flex: 1;
+    min-width: 160px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+.filter-form input:focus,
+.filter-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.filter-form button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    background: #172554;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.filter-form button:hover {
+    background: #2563eb;
+}
+
+.filter-form a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    background: #e2e8f0;
+    color: #334155;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.filter-form a:hover {
+    background: #cbd5e1;
+}
+
+/* ==============================
+   TABLE
+================================ */
+
+.table-container {
+    width: 100%;
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.table-container th {
+    background: #eff6ff;
+    color: #172554;
+    padding: 15px 12px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.table-container td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    color: #475569;
+}
+
+.table-container tbody tr:hover {
+    background: #f8fafc;
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==============================
+   VIEW DETAILS BUTTON
+================================ */
+
+.view-btn {
+    display: inline-block;
+    padding: 9px 15px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.view-btn:hover {
+    background: #1d4ed8;
+}
+
+/* ==============================
+   BACK BUTTON
+================================ */
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #172554;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    background: #2563eb;
+}
+
+/* ==============================
+   MESSAGES
+================================ */
+
+.message {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ==============================
+   TABLE EMPTY STATE
+================================ */
+
+.empty {
+    text-align: center;
+    padding: 25px !important;
+    color: #64748b !important;
+}
+
+/* ==============================
+   COMPLAINT DETAILS PAGE
+================================ */
+
+.complaint-details-page > h1 {
+    margin-bottom: 25px;
+}
+
+/* Complaint Information */
+
+.complaint-details-page .issue-details {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    margin: 20px 0;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.complaint-details-page .issue-details h2 {
+    color: #172554;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.complaint-details-page .issue-details p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+.complaint-details-page .issue-details strong {
+    min-width: 150px;
+    color: #172554;
+}
+
+.complaint-details-page .issue-details h3 {
+    color: #172554;
+    margin: 22px 0 12px;
+}
+
+.complaint-details-page .issue-photo {
+    display: block;
+    max-width: 350px;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Update Complaint Heading */
+
+.complaint-details-page > h2 {
+    color: #172554;
+    font-size: 21px;
+    margin: 25px 0 15px;
+}
+
+/* Update Complaint Form */
+
+.complaint-details-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.complaint-details-page form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #172554;
+}
+
+.complaint-details-page form select,
+.complaint-details-page form textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: white;
+}
+
+.complaint-details-page form select:focus,
+.complaint-details-page form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.complaint-details-page form textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.complaint-details-page form button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 6px;
+    background: #172554;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.complaint-details-page form button:hover {
+    background: #2563eb;
+}
+
+/* Status History */
+
+.complaint-details-page > h2:last-of-type {
+    margin-top: 25px;
+}
+
+.complaint-details-page .history-item {
+    background: white;
+    padding: 22px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    box-shadow: 0 2px 8px #00000005;
+}
+
+.complaint-details-page .history-item p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+.complaint-details-page .history-item p:last-child {
+    margin-bottom: 0;
+}
+
+.complaint-details-page .history-item strong {
+    color: #172554;
+}
+
+/* Dividers */
+
+.complaint-details-page hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 30px 0;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .main {
+        margin-left: 210px;
+        width: calc(100% - 210px);
+        padding: 22px;
+    }
+
+    .container h1 {
+        font-size: 24px;
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .sidebar a {
+        padding: 11px 13px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .container h1 {
+        font-size: 23px;
+    }
+
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-form input,
+    .filter-form select,
+    .filter-form button,
+    .filter-form a {
+        width: 100%;
+    }
+
+    .table-container {
+        padding: 12px;
+    }
+
+    .complaint-details-page .issue-details,
+    .complaint-details-page form {
+        padding: 18px;
+    }
+
+    .complaint-details-page .issue-details p {
+        display: block;
+    }
+
+    .complaint-details-page .issue-details strong {
+        display: block;
+        margin-bottom: 4px;
+    }
+}

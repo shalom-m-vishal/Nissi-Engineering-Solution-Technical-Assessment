@@ -1,0 +1,143 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bed Management | Guest House</title>
+    <link rel="stylesheet" href="{% static 'css/bed.css' %}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Guest House</h2>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'employee_list' %}">Employee Management</a>
+    <a href="{% url 'bed_list' %}" class="active">Bed Management</a>
+    <a href="{% url 'washing_machine_list' %}">Washing Machines</a>
+    <a href="{% url 'cleaning_schedule_list' %}">Cleaning Management</a>
+    <a href="{% url 'admin_issue_list' %}">Issue Management</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>Bed Management</h1>
+            <p>Manage guest house beds and employee assignments.</p>
+        </div>
+
+        <a href="{% url 'bed_add' %}" class="add-btn">
+            + Add New Bed
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Beds</h3>
+            <h2>{{ total_beds }}</h2>
+        </div>
+
+        <div class="stat-card available">
+            <h3>Available Beds</h3>
+            <h2>{{ available_beds }}</h2>
+        </div>
+
+        <div class="stat-card occupied">
+            <h3>Occupied Beds</h3>
+            <h2>{{ occupied_beds }}</h2>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <h2>All Beds</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Guest House</th>
+                    <th>Room Number</th>
+                    <th>Bed Number</th>
+                    <th>Employee</th>
+                    <th>Employee ID</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for bed in beds %}
+                <tr>
+                    <td>{{ bed.guest_house.name }}</td>
+                    <td>{{ bed.room_number }}</td>
+                    <td>{{ bed.bed_number }}</td>
+
+                    <td>
+                        {% if bed.assigned_to %}
+                            {{ bed.assigned_to.get_full_name|default:bed.assigned_to.username }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if bed.assigned_to and bed.assigned_to.employee_profile %}
+                            {{ bed.assigned_to.employee_profile.employee_id }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if bed.status == 'Available' %}
+                            <span class="status available-status">Available</span>
+                        {% else %}
+                            <span class="status occupied-status">Occupied</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if bed.status == 'Available' %}
+                            <a href="{% url 'bed_assign' bed.id %}" class="assign-btn">
+                                Assign
+                            </a>
+                        {% else %}
+                            <form method="POST" action="{% url 'bed_release' bed.id %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="release-btn"
+                                        onclick="return confirm('Release this bed?')">
+                                    Release
+                                </button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty">
+                        No beds added yet. Click Add New Bed to get started.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

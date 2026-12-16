@@ -1,0 +1,193 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Washing Machine Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/washing.css' %}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Guest House</h2>
+    <p>Admin Panel</p>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'employee_list' %}">User Management</a>
+    <a href="{% url 'bed_list' %}">Bed Management</a>
+    <a href="{% url 'washing_machine_list' %}" class="active">Washing Machines</a>
+    <a href="{% url 'cleaning_schedule_list' %}">Cleaning Management</a>
+    <a href="{% url 'admin_issue_list' %}">Issue Management</a>
+    <a href="{% url 'washing_usage_history' %}">Usage History</a>
+
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+
+        <div>
+            <h1>Washing Machine Management</h1>
+            <p>Monitor machines and manage their availability.</p>
+        </div>
+
+        <a href="{% url 'washing_machine_add' %}" class="add-btn">
+            + Add Machine
+        </a>
+
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Machines</h3>
+            <h2>{{ total_machines }}</h2>
+        </div>
+
+        <div class="stat-card available">
+            <h3>Available</h3>
+            <h2>{{ available_machines }}</h2>
+        </div>
+
+        <div class="stat-card in-use">
+            <h3>In Use</h3>
+            <h2>{{ in_use_machines }}</h2>
+        </div>
+
+        <div class="stat-card maintenance">
+            <h3>Maintenance</h3>
+            <h2>{{ maintenance_machines }}</h2>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <h2>All Washing Machines</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Machine Name</th>
+                    <th>Machine Number</th>
+                    <th>Current Employee</th>
+                    <th>Status</th>
+                    <th>Usage Started</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for machine in machines %}
+
+                <tr>
+
+                    <td>{{ machine.machine_name }}</td>
+
+                    <td>{{ machine.machine_number }}</td>
+
+                    <td>
+                        {% if machine.current_user %}
+                            {{ machine.current_user.get_full_name|default:machine.current_user.username }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if machine.status == 'Available' %}
+                            <span class="status available-status">
+                                Available
+                            </span>
+                        {% elif machine.status == 'In Use' %}
+                            <span class="status inuse-status">
+                                In Use
+                            </span>
+                        {% else %}
+                            <span class="status maintenance-status">
+                                Maintenance
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ machine.usage_start_time|date:"d M Y, h:i A"|default:"-" }}
+                    </td>
+
+                    <td>
+
+                        {% if machine.status != 'Maintenance' %}
+
+                            <form method="POST"
+                                  action="{% url 'machine_maintenance' machine.id %}">
+
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="maintenance-btn"
+                                    onclick="return confirm('Mark this machine for maintenance?')">
+
+                                    Maintenance
+
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <form method="POST"
+                                  action="{% url 'machine_mark_available' machine.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="available-btn">
+                                    Mark Available
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="empty">
+                        No washing machines have been added yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

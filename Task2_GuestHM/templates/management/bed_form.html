@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Bed | Guest House</title>
+    <link rel="stylesheet" href="{% static 'css/bed.css' %}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Guest House</h2>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'employee_list' %}">Employee Management</a>
+    <a href="{% url 'bed_list' %}" class="active">Bed Management</a>
+    <a href="{% url 'washing_machine_list' %}">Washing Machines</a>
+    <a href="{% url 'cleaning_schedule_list' %}">Cleaning Management</a>
+    <a href="{% url 'admin_issue_list' %}">Issue Management</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<div class="main">
+    <div class="form-container">
+
+        <h1>{{ title }}</h1>
+        <p>Add a new bed to a guest house.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="error">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form-actions">
+                <button type="submit" class="add-btn">Save Bed</button>
+                <a href="{% url 'bed_list' %}" class="cancel-btn">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,427 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Guest House Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>GUEST HOUSE</h2>
+    <p class="subtitle">Administration Panel</p>
+
+    <a class="active" href="{% url 'admin_dashboard' %}">Dashboard</a>
+
+    <a href="{% url 'employee_list' %}">User Management</a>
+
+    <a href="/admin/management/guesthouse/">Guest House</a>
+
+    <a href="{% url 'bed_list' %}">Bed Management</a>
+
+    <a href="{% url 'washing_machine_list' %}">Washing Machines</a>
+
+   <a href="{% url 'cleaning_schedule_list' %}">
+    Kitchen Cleaning
+</a>
+<a href="{% url 'admin_issue_list' %}">
+    Issue & Complaint Management
+</a>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+
+<div class="main">
+
+    <div class="topbar">
+
+        <div>
+            <h2>Admin Dashboard</h2>
+            <p>Guest House Management Overview</p>
+        </div>
+
+        <div class="admin-profile">
+            Administrator: {{ request.user.username }}
+        </div>
+
+    </div>
+
+
+    <!-- USER STATISTICS -->
+
+    <h3>User Statistics</h3>
+
+    <div class="stats">
+
+        <div class="card blue">
+            <p>Total Users</p>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="card green">
+            <p>Active Users</p>
+            <h2>{{ active_users }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- BED STATISTICS -->
+
+    <h3>Bed Management</h3>
+
+    <div class="stats">
+
+        <div class="card blue">
+            <p>Total Beds</p>
+            <h2>{{ total_beds }}</h2>
+        </div>
+
+        <div class="card green">
+            <p>Available Beds</p>
+            <h2>{{ available_beds }}</h2>
+        </div>
+
+        <div class="card red">
+            <p>Occupied Beds</p>
+            <h2>{{ occupied_beds }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- WASHING MACHINE STATISTICS -->
+
+    <h3>Washing Machine Monitoring</h3>
+
+    <div class="stats">
+
+        <div class="card blue">
+            <p>Total Machines</p>
+            <h2>{{ total_machines }}</h2>
+        </div>
+
+        <div class="card green">
+            <p>Available</p>
+            <h2>{{ available_machines }}</h2>
+        </div>
+
+        <div class="card orange">
+            <p>Currently In Use</p>
+            <h2>{{ machines_in_use }}</h2>
+        </div>
+
+        <div class="card red">
+            <p>Maintenance</p>
+            <h2>{{ maintenance_machines }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- CLEANING STATISTICS -->
+
+    <h3>Kitchen Cleaning</h3>
+
+    <div class="stats">
+
+        <div class="card orange">
+            <p>Pending Cleaning Tasks</p>
+            <h2>{{ pending_cleaning }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- ISSUE STATISTICS -->
+
+    <h3>Issue Management</h3>
+
+    <div class="stats">
+
+        <div class="card blue">
+            <p>Total Issues</p>
+            <h2>{{ total_issues }}</h2>
+        </div>
+
+        <div class="card orange">
+            <p>Pending Issues</p>
+            <h2>{{ pending_issues }}</h2>
+        </div>
+
+        <div class="card green">
+            <p>Resolved Issues</p>
+            <h2>{{ resolved_issues }}</h2>
+        </div>
+
+        <div class="card red">
+            <p>Closed Issues</p>
+            <h2>{{ closed_issues }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- WASHING MACHINE CONTROLS -->
+
+    <div class="section">
+
+        <h3>Washing Machine Controls</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Machine</th>
+                        <th>Machine Number</th>
+                        <th>Status</th>
+                        <th>Current User</th>
+                        <th>Start Time</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for machine in machines %}
+
+                    <tr>
+
+                        <td>{{ machine.machine_name }}</td>
+
+                        <td>{{ machine.machine_number }}</td>
+
+                        <td>
+                            <span class="machine-status">
+                                {{ machine.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if machine.current_user %}
+                                {{ machine.current_user.username }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if machine.usage_start_time %}
+                                {{ machine.usage_start_time|date:"d-m-Y h:i A" }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td class="machine-actions">
+
+                            {% if machine.status == 'Available' %}
+
+                                <form method="POST"
+                                      action="{% url 'start_machine' machine.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="admin-start-btn">
+                                        Start
+                                    </button>
+                                </form>
+
+                                <form method="POST"
+                                      action="{% url 'machine_maintenance' machine.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="admin-maintenance-btn">
+                                        Maintenance
+                                    </button>
+                                </form>
+
+                            {% elif machine.status == 'In Use' %}
+
+                                <form method="POST"
+                                      action="{% url 'stop_machine' machine.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="admin-stop-btn">
+                                        Stop
+                                    </button>
+                                </form>
+
+                                <form method="POST"
+                                      action="{% url 'machine_maintenance' machine.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="admin-maintenance-btn">
+                                        Maintenance
+                                    </button>
+                                </form>
+
+                            {% elif machine.status == 'Maintenance' %}
+
+                                <form method="POST"
+                                      action="{% url 'machine_mark_available' machine.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="admin-restore-btn">
+                                        Restore
+                                    </button>
+                                </form>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">No machines registered.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="dashboard-links">
+
+            <a href="{% url 'washing_machine_list' %}">
+                Manage All Washing Machines
+            </a>
+
+            <a href="{% url 'washing_usage_history' %}">
+                View Usage History
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT ISSUES -->
+
+    <div class="section">
+
+        <h3>Recent Employee Complaints</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Issue ID</th>
+                        <th>Reported By</th>
+                        <th>Category</th>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for issue in recent_issues %}
+
+                    <tr>
+
+                        <td>ISSUE-{{ issue.id }}</td>
+                        <td>{{ issue.reported_by.username }}</td>
+                        <td>{{ issue.category }}</td>
+                        <td>{{ issue.title }}</td>
+                        <td>{{ issue.status }}</td>
+                        <td>{{ issue.reported_at|date:"d-m-Y" }}</td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">No issues reported.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- CLEANING SCHEDULE -->
+
+    <div class="section">
+
+        <h3>Upcoming Cleaning Schedules</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Assigned Person</th>
+                        <th>Cleaning Date</th>
+                        <th>Week Number</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for task in upcoming_cleaning %}
+
+                    <tr>
+
+                        <td>
+                            {% if task.assigned_to %}
+                                {{ task.assigned_to.username }}
+                            {% else %}
+                                Not Assigned
+                            {% endif %}
+                        </td>
+
+                        <td>{{ task.cleaning_date }}</td>
+
+                        <td>{{ task.week_number }}</td>
+
+                        <td>{{ task.status }}</td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4">
+                            No upcoming cleaning schedules.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

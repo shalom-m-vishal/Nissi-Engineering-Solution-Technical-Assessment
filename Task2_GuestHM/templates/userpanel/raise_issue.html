@@ -1,0 +1,85 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Raise Issue</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/issue.css' %}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Guest House</h2>
+
+    <p class="sidebar-subtitle">Employee Portal</p>
+
+    <a href="{% url 'user_dashboard' %}">Dashboard</a>
+
+    <a class="active" href="{% url 'raise_issue' %}">Raise Issue</a>
+
+    <a href="{% url 'issue_history' %}">Issue History</a>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+
+<div class="main">
+
+    <div class="form-container">
+
+        <h2>Raise an Issue / Complaint</h2>
+
+        <p class="description">
+            Report any maintenance or facility-related problems.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label>Issue Category</label>
+            {{ form.category }}
+            {{ form.category.errors }}
+
+            <label>Issue Title</label>
+            {{ form.title }}
+            {{ form.title.errors }}
+
+            <label>Description</label>
+            {{ form.description }}
+            {{ form.description.errors }}
+
+            <label>Upload Photograph (Optional)</label>
+            {{ form.photograph }}
+            {{ form.photograph.errors }}
+
+            <button type="submit">
+                Submit Complaint
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

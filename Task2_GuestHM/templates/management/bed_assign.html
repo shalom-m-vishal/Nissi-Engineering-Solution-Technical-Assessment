@@ -1,0 +1,81 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Bed | Guest House</title>
+    <link rel="stylesheet" href="{% static 'css/bed.css' %}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Guest House</h2>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'employee_list' %}">Employee Management</a>
+    <a href="{% url 'bed_list' %}" class="active">Bed Management</a>
+    <a href="{% url 'washing_machine_list' %}">Washing Machines</a>
+    <a href="{% url 'cleaning_schedule_list' %}">Cleaning Management</a>
+    <a href="{% url 'admin_issue_list' %}">Issue Management</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<div class="main">
+    <div class="form-container">
+
+        <h1>Assign Bed</h1>
+        <p>Select an employee to assign this bed.</p>
+
+        <div class="bed-details">
+            <p><strong>Guest House:</strong> {{ bed.guest_house.name }}</p>
+            <p><strong>Room Number:</strong> {{ bed.room_number }}</p>
+            <p><strong>Bed Number:</strong> {{ bed.bed_number }}</p>
+            <p><strong>Status:</strong> {{ bed.status }}</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.employee.id_for_label }}">
+                    Select Employee
+                </label>
+
+                {{ form.employee }}
+
+                {% if form.employee.errors %}
+                    <div class="error">{{ form.employee.errors }}</div>
+                {% endif %}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form-actions">
+                <button type="submit" class="add-btn">
+                    Confirm Assignment
+                </button>
+
+                <a href="{% url 'bed_list' %}" class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

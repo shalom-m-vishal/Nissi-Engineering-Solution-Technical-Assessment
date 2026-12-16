@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>Employee System</h2>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'employee_list' %}" class="active">Employees</a>
+            <a href="{% url 'add_employee' %}">Add Employee</a>
+            <a href="{% url 'access_control' %}">Access Control</a>
+            <a href="{% url 'access_history' %}">Access History</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Employee Management</h1>
+        <p>Manage employee details and access permissions.</p>
+
+        <a href="{% url 'add_employee' %}" class="btn">
+            + Add Employee
+        </a>
+
+        <form method="GET" class="search-form">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name or employee ID"
+                value="{{ search }}"
+            >
+            <button type="submit">Search</button>
+            <a href="{% url 'employee_list' %}">Reset</a>
+        </form>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>RFID</th>
+                        <th>Device</th>
+                        <th>Status</th>
+                        <th>Access</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for employee in employees %}
+                    <tr>
+                        <td>{{ employee.employee_id }}</td>
+                        <td>{{ employee.name }}</td>
+                        <td>{{ employee.department }}</td>
+                        <td>{{ employee.rfid }}</td>
+                        <td>{{ employee.device_name }}</td>
+
+                        <td>
+                            {% if employee.is_active %}
+                                <span class="status allowed">Active</span>
+                            {% else %}
+                                <span class="status denied">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if employee.access_allowed %}
+                                <span class="status allowed">Allowed</span>
+                            {% else %}
+                                <span class="status denied">Denied</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a href="{% url 'edit_employee' employee.id %}"
+                                   class="btn">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{% url 'toggle_employee' employee.id 'active' %}">
+                                    {% csrf_token %}
+                                    <button type="submit">
+                                        {% if employee.is_active %}
+                                            Deactivate
+                                        {% else %}
+                                            Activate
+                                        {% endif %}
+                                    </button>
+                                </form>
+
+                                <form method="POST"
+                                      action="{% url 'toggle_employee' employee.id 'access' %}">
+                                    {% csrf_token %}
+                                    <button type="submit">
+                                        {% if employee.access_allowed %}
+                                            Deny Access
+                                        {% else %}
+                                            Allow Access
+                                        {% endif %}
+                                    </button>
+                                </form>
+
+                                <a href="{% url 'delete_employee' employee.id %}"
+                                   class="btn">
+                                    Delete
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8">No employees found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

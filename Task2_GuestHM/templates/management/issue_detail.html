@@ -1,0 +1,159 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Details | Guest House</title>
+
+    <link rel="stylesheet" href="{% static 'css/issue_admin.css' %}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>GUEST HOUSE</h2>
+    <p>Administration Panel</p>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'employee_list' %}">User Management</a>
+    <a href="{% url 'bed_list' %}">Bed Management</a>
+    <a href="{% url 'washing_machine_list' %}">Washing Machines</a>
+    <a href="{% url 'cleaning_schedule_list' %}">Cleaning Management</a>
+    <a class="active" href="{% url 'admin_issue_list' %}">Issue Management</a>
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="container complaint-details-page">
+
+        <h1>Complaint Details</h1>
+
+        <!-- Complaint Information -->
+
+        <div class="issue-details">
+
+            <h2>ISSUE-{{ issue.id }}</h2>
+
+            <p><strong>Employee:</strong> {{ issue.reported_by.username }}</p>
+
+            <p><strong>Category:</strong> {{ issue.category }}</p>
+
+            <p><strong>Title:</strong> {{ issue.title }}</p>
+
+            <p><strong>Description:</strong> {{ issue.description }}</p>
+
+            <p><strong>Reported Date:</strong> {{ issue.reported_at|date:"d M Y, h:i A" }}</p>
+
+            <p><strong>Current Status:</strong> {{ issue.status }}</p>
+
+            {% if issue.photograph %}
+
+                <h3>Complaint Photograph</h3>
+
+                <img src="{{ issue.photograph.url }}"
+                     alt="Complaint Photograph"
+                     class="issue-photo">
+
+            {% endif %}
+
+            {% if issue.hr_response %}
+
+                <h3>Previous HR Response</h3>
+
+                <p>{{ issue.hr_response }}</p>
+
+            {% endif %}
+
+        </div>
+
+        <hr>
+
+        <!-- Update Complaint -->
+
+        <h2>Update Complaint</h2>
+
+        <form method="POST" action="{% url 'admin_issue_update' issue.id %}">
+
+            {% csrf_token %}
+
+            <label for="status">Complaint Status</label>
+
+            <select name="status" id="status" required>
+
+                {% for value, label in statuses %}
+
+                    <option value="{{ value }}"
+                        {% if issue.status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label for="remarks">Admin Remarks</label>
+
+            <textarea name="remarks"
+                      id="remarks"
+                      rows="4"
+                      placeholder="Enter remarks about this update..."></textarea>
+
+            <label for="hr_response">HR Response</label>
+
+            <textarea name="hr_response"
+                      id="hr_response"
+                      rows="4"
+                      placeholder="Enter HR response or action taken...">{{ issue.hr_response }}</textarea>
+
+            <button type="submit">Update Complaint</button>
+
+        </form>
+
+        <hr>
+
+        <!-- Status History -->
+
+        <h2>Status History</h2>
+
+        {% for record in history %}
+
+            <div class="history-item">
+
+                <p><strong>Previous Status:</strong> {{ record.previous_status }}</p>
+
+                <p><strong>New Status:</strong> {{ record.new_status }}</p>
+
+                <p><strong>Remarks:</strong> {{ record.remarks|default:"No remarks" }}</p>
+
+                <p><strong>Updated By:</strong> {{ record.updated_by|default:"Admin" }}</p>
+
+                <p><strong>Date:</strong> {{ record.updated_at|date:"d M Y, h:i A" }}</p>
+
+            </div>
+
+        {% empty %}
+
+            <p>No status updates recorded yet.</p>
+
+        {% endfor %}
+
+        <!-- Back Button -->
+
+        <a href="{% url 'admin_issue_list' %}" class="back-link">
+            Back to All Complaints
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

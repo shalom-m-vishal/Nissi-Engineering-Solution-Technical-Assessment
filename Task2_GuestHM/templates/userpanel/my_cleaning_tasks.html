@@ -1,0 +1,133 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cleaning Tasks</title>
+
+    <link rel="stylesheet" href="{% static 'css/cleaning.css' %}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <header class="page-header">
+        <h1>My Cleaning Tasks</h1>
+        <p>View and complete your assigned guest house cleaning schedules.</p>
+    </header>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="success-message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <div class="form-container">
+
+        {% for task in tasks %}
+
+            <div class="task-card">
+
+                <h3>Cleaning Task #{{ task.id }}</h3>
+
+                <p><strong>Date:</strong> {{ task.cleaning_date|date:"d M Y" }}</p>
+
+                <p><strong>Week:</strong> {{ task.week_number }}</p>
+
+                <p><strong>Description:</strong> {{ task.description }}</p>
+
+                <p><strong>Status:</strong> {{ task.status }}</p>
+
+                {% if task.status == 'Completed' %}
+
+                    <p>
+                        <strong>Completion Details:</strong>
+                        {{ task.completion_details }}
+                    </p>
+
+                    <p>
+                        <strong>Completed At:</strong>
+                        {{ task.completed_at|date:"d M Y, h:i A" }}
+                    </p>
+
+                    {% if task.completion_photo %}
+                        <p><strong>Completion Photograph:</strong></p>
+
+                        <img src="{{ task.completion_photo.url }}"
+                             alt="Cleaning completion photograph"
+                             width="200">
+                    {% endif %}
+
+                    <p>Task completed successfully.</p>
+
+                {% elif task.status == 'Pending' %}
+
+                    <h4>Submit Cleaning Completion</h4>
+
+                    <form method="POST"
+                          action="{% url 'complete_cleaning_task' task.id %}"
+                          enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label>Completion Details</label>
+
+                            <textarea
+                                name="completion_details"
+                                class="form-control"
+                                rows="4"
+                                placeholder="Describe the cleaning work completed..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Upload Photograph (Optional)</label>
+
+                            <input
+                                type="file"
+                                name="completion_photo"
+                                class="form-control"
+                                accept="image/*">
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            Mark as Completed
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p>This task is {{ task.status }}.</p>
+
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+        {% empty %}
+
+            <p>No cleaning tasks have been assigned to you yet.</p>
+
+        {% endfor %}
+
+        <div class="form-actions">
+            <a href="{% url 'user_dashboard' %}" class="cancel-btn">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

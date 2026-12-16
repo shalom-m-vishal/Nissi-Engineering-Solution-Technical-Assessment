@@ -1,0 +1,361 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Issue Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/issue_admin.css' %}?v=3">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            display: block !important;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 250px !important;
+            height: 100vh;
+            background: #172554 !important;
+            color: white;
+            padding: 28px 18px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 23px;
+        }
+
+        .sidebar p {
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block !important;
+            width: 100%;
+            color: #e2e8f0 !important;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb !important;
+            color: white !important;
+        }
+
+       .sidebar a.logout {
+    margin-top: 30px;
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+.sidebar a.logout:hover {
+    background: #2563eb !important;
+    color: white !important;
+}
+
+        .main {
+            margin-left: 250px !important;
+            width: calc(100% - 250px) !important;
+            min-height: 100vh;
+            padding: 35px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .container h1 {
+            color: #172554;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .container > p {
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 22px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .filter-form input,
+        .filter-form select {
+            flex: 1;
+            min-width: 160px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .filter-form button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            background: #172554;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .filter-form button:hover {
+            background: #2563eb;
+        }
+
+        .filter-form a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            background: #e2e8f0;
+            color: #334155;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .table-container {
+            width: 100%;
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            overflow-x: auto;
+            box-shadow: 0 3px 15px #00000008;
+        }
+
+        .table-container table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .table-container th {
+            background: #eff6ff;
+            color: #172554;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .table-container td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .table-container tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .view-btn {
+            display: inline-block;
+            padding: 9px 15px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #172554;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                position: relative !important;
+                width: 100% !important;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0 !important;
+                width: 100% !important;
+                padding: 18px;
+            }
+
+            .filter-form {
+                flex-direction: column;
+            }
+
+            .filter-form input,
+            .filter-form select,
+            .filter-form button,
+            .filter-form a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>Guest House</h2>
+        <p>Admin Panel</p>
+
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'employee_list' %}">User Management</a>
+        <a href="{% url 'bed_list' %}">Bed Management</a>
+        <a href="{% url 'washing_machine_list' %}">Washing Machines</a>
+        <a href="{% url 'cleaning_schedule_list' %}">Cleaning Management</a>
+        <a href="{% url 'admin_issue_list' %}" class="active">Issue Management</a>
+
+        <a href="{% url 'logout' %}" class="logout">Logout</a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="container">
+
+            <h1>Issue & Complaint Management</h1>
+            <p>View and manage employee complaints.</p>
+
+            <form method="GET" class="filter-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search title or employee"
+                    value="{{ search }}"
+                >
+
+                <select name="category">
+                    <option value="">All Categories</option>
+
+                    {% for value, label in categories %}
+                        <option value="{{ value }}"
+                            {% if selected_category == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <select name="status">
+                    <option value="">All Statuses</option>
+
+                    {% for value, label in statuses %}
+                        <option value="{{ value }}"
+                            {% if selected_status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Search</button>
+
+                <a href="{% url 'admin_issue_list' %}">Reset</a>
+
+            </form>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Issue ID</th>
+                            <th>Employee</th>
+                            <th>Category</th>
+                            <th>Title</th>
+                            <th>Reported Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for issue in issues %}
+
+                        <tr>
+                            <td>ISSUE-{{ issue.id }}</td>
+                            <td>{{ issue.reported_by.username }}</td>
+                            <td>{{ issue.category }}</td>
+                            <td>{{ issue.title }}</td>
+                            <td>{{ issue.reported_at|date:"d M Y, h:i A" }}</td>
+                            <td>{{ issue.status }}</td>
+
+                            <td>
+                                <a
+                                    class="view-btn"
+                                    href="{% url 'admin_issue_detail' issue.id %}">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7" style="text-align:center;">
+                                No complaints found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <a href="{% url 'admin_dashboard' %}" class="back-link">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

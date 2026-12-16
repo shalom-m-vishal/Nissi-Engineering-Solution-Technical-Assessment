@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Control | EMS</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>EMS Portal</h2>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'employee_list' %}">Employees</a>
+            <a href="{% url 'add_employee' %}">Add Employee</a>
+            <a href="{% url 'access_control' %}" class="active">Access Control</a>
+        </nav>
+
+        <div class="sidebar-footer">Employee Management System</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Access Control</h1>
+                <p>Verify employee RFID and assigned device.</p>
+            </div>
+        </header>
+
+        <section class="form-section">
+
+            <h2>Employee Access Verification</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>RFID Card Number</label>
+                        <input
+                            type="text"
+                            name="rfid"
+                            class="form-control"
+                            placeholder="Enter RFID card number"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Device ID</label>
+                        <input
+                            type="text"
+                            name="device_id"
+                            class="form-control"
+                            placeholder="Enter assigned device ID"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">
+                        Verify Access
+                    </button>
+
+                    <a href="{% url 'dashboard' %}" class="cancel-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+            {% if result %}
+                <div class="access-result {{ result|lower }}">
+                    <h2>{{ result }}</h2>
+                    <p>{{ message }}</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

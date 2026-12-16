@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Access System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>EMS Portal</h2>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
+            <a href="{% url 'employee_list' %}">Employees</a>
+            <a href="{% url 'add_employee' %}">Add Employee</a>
+            <a href="{% url 'access_control' %}">Access Control</a>
+            <a href="{% url 'access_history' %}">Access History</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Employee Management System
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Employee Management & Access Control System</p>
+            </div>
+
+            <div class="admin-section">
+                <span class="admin-label">
+                    Administrator: {{ request.user.username }}
+                </span>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome to Employee Access Management</h2>
+            <p>Monitor employees, devices and access permissions.</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Employees</p>
+                <h2>{{ total_employees }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Active Employees</p>
+                <h2>{{ active_employees }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Inactive Employees</p>
+                <h2>{{ inactive_employees }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Access Allowed</p>
+                <h2>{{ access_allowed }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Access Denied</p>
+                <h2>{{ access_denied }}</h2>
+            </div>
+
+        </section>
+
+        <section class="table-section">
+
+            <h2>Recent Access Activity</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Employee ID</th>
+                        <th>RFID</th>
+                        <th>Device</th>
+                        <th>Result</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in recent_logs %}
+                    <tr>
+
+                        <td>
+                            {% if log.employee %}
+                                {{ log.employee.name }}
+                            {% else %}
+                                Unknown RFID
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if log.employee %}
+                                {{ log.employee.employee_id }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>{{ log.attempted_rfid|default:"-" }}</td>
+
+                        <td>{{ log.device_name }}</td>
+
+                        <td>
+                            {% if log.result == 'ALLOWED' %}
+                                <span class="status allowed">ALLOWED</span>
+                            {% else %}
+                                <span class="status denied">DENIED</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ log.timestamp|date:"d M Y, h:i A" }}</td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No access activity available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <p>
+                <a href="{% url 'access_history' %}">
+                    View All Access History →
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

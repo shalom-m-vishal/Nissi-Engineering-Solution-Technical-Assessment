@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Employee | EMS</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+<body>
+
+    <main class="main-content">
+        <section class="form-section">
+
+            <h1>Delete Employee</h1>
+
+            <p style="margin: 25px 0;">
+                Are you sure you want to delete
+                <strong>{{ employee.name }}</strong>
+                ({{ employee.employee_id }})?
+            </p>
+
+            <p style="color: #b91c1c; margin-bottom: 25px;">
+                This action cannot be undone.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="delete-btn">
+                    Confirm Delete
+                </button>
+
+                <a href="{% url 'employee_list' %}" class="cancel-btn">
+                    Cancel
+                </a>
+            </form>
+
+        </section>
+    </main>
+
+</body>
+</html>
