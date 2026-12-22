@@ -1,4 +1,3 @@
-
 {% load static %}
 
 <!DOCTYPE html>
@@ -10,7 +9,242 @@
 
     <title>My Cleaning Tasks</title>
 
-    <link rel="stylesheet" href="{% static 'css/cleaning.css' %}">
+    <style>
+        /* GENERAL STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6fb;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            width: 100%;
+            min-height: 100vh;
+            padding: 35px 45px;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #dce3ed;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            color: #173653;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* SUCCESS MESSAGE */
+        .success-message {
+            background: #e7f8ee;
+            color: #187443;
+            padding: 13px 18px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a765;
+            border-radius: 6px;
+        }
+
+        /* TASK CONTAINER */
+        .form-container {
+            max-width: 950px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* TASK CARD */
+        .task-card {
+            background: #ffffff;
+            padding: 25px 30px;
+            margin-bottom: 22px;
+            border: 1px solid #e1e8f0;
+            border-left: 5px solid #24476b;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(20, 45, 78, 0.07);
+        }
+
+        .task-card h3 {
+            color: #183858;
+            font-size: 19px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .task-card h4 {
+            color: #24476b;
+            font-size: 16px;
+            margin: 22px 0 15px;
+        }
+
+        .task-card p {
+            color: #536273;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .task-card p strong {
+            color: #263d56;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #263d56;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cfd8e3;
+            border-radius: 7px;
+            background: #fff;
+            color: #263445;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #244f7a;
+            box-shadow: 0 0 0 3px rgba(36, 79, 122, 0.10);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        input[type="file"].form-control {
+            padding: 10px;
+        }
+
+        /* BUTTONS */
+        .submit-btn,
+        .cancel-btn {
+            display: inline-block;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .submit-btn {
+            background: #24476b;
+            color: #ffffff;
+        }
+
+        .submit-btn:hover {
+            background: #173653;
+        }
+
+        .cancel-btn {
+            background: #64748b;
+            color: #ffffff;
+        }
+
+        .cancel-btn:hover {
+            background: #475569;
+        }
+
+        /* BOTTOM ACTION */
+        .form-actions {
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        /* COMPLETION IMAGE */
+        .task-card img {
+            display: block;
+            width: 200px;
+            max-width: 100%;
+            height: auto;
+            margin-top: 12px;
+            border: 1px solid #dce3ed;
+            border-radius: 8px;
+        }
+
+        hr {
+            display: none;
+        }
+
+        /* EMPTY TASK MESSAGE */
+        .form-container > p {
+            background: #ffffff;
+            padding: 25px;
+            border: 1px solid #e1e8f0;
+            border-radius: 8px;
+            color: #718096;
+            text-align: center;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 22px 16px;
+            }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+
+            .task-card {
+                padding: 20px 17px;
+            }
+
+            .task-card p strong {
+                min-width: 115px;
+            }
+
+            .submit-btn,
+            .cancel-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 18px 12px;
+            }
+
+            .page-header h1 {
+                font-size: 21px;
+            }
+
+            .task-card h3 {
+                font-size: 17px;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
