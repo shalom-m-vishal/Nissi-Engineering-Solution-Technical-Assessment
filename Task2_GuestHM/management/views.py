@@ -14,7 +14,9 @@ from .models import (
 
 def admin_required(user):
     return user.is_authenticated and user.is_staff
-
+@user_passes_test(admin_required, login_url='login')
+def guesthouse(request):
+    return render(request, 'management/guesthouse.html')
 
 @user_passes_test(
     admin_required,

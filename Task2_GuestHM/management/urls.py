@@ -7,7 +7,8 @@ from . import (
     bed_views,
     washing_views,
     cleaning_views,
-    issue_views
+    issue_views,
+    guesthouse_views
 )
 
 
@@ -19,7 +20,25 @@ urlpatterns = [
         views.admin_dashboard,
         name='admin_dashboard'
     ),
+# Guest House Management
 
+path(
+    'guesthouses/',
+    guesthouse_views.guesthouse_list,
+    name='guesthouse_list'
+),
+
+path(
+    'guesthouses/add/',
+    guesthouse_views.guesthouse_add,
+    name='guesthouse_add'
+),
+
+path(
+    'guesthouses/edit/<int:guesthouse_id>/',
+    guesthouse_views.guesthouse_edit,
+    name='guesthouse_edit'
+),
     # Employee Management
     path('employees/', user_views.employee_list, name='employee_list'),
     path('employees/add/', user_views.employee_add, name='employee_add'),
@@ -57,5 +76,5 @@ urlpatterns = [
     issue_views.issue_update,
     name='admin_issue_update'
 ),
-
+path('guesthouse/', views.guesthouse, name='guesthouse'),
 ]

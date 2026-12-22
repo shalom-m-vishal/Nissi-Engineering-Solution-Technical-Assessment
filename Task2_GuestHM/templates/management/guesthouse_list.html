@@ -1,0 +1,163 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guest House Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+    <style>
+        .main {
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .add-btn, .edit-btn {
+            padding: 10px 16px;
+            background: #263849;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #263849;
+            color: white;
+        }
+
+        .success-message {
+            background: #d4edda;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>GUEST HOUSE</h2>
+    <p class="subtitle">Administration Panel</p>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'employee_list' %}">User Management</a>
+    <a class="active" href="{% url 'guesthouse_list' %}">Guest House</a>
+    <a href="{% url 'bed_list' %}">Bed Management</a>
+    <a href="{% url 'washing_machine_list' %}">Washing Machines</a>
+    <a href="{% url 'cleaning_schedule_list' %}">Kitchen Cleaning</a>
+    <a href="{% url 'admin_issue_list' %}">Issue & Complaint Management</a>
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Guest House Management</h2>
+            <p>View and manage guest house information.</p>
+        </div>
+
+        <a href="{% url 'guesthouse_add' %}" class="add-btn">
+            + Add Guest House
+        </a>
+
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>Pincode</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for house in guesthouses %}
+
+                <tr>
+
+                    <td>{{ house.name }}</td>
+                    <td>{{ house.city }}</td>
+                    <td>{{ house.state }}</td>
+                    <td>{{ house.pincode }}</td>
+                    <td>{{ house.address }}</td>
+
+                    <td>
+                        <a href="{% url 'guesthouse_edit' house.id %}"
+                           class="edit-btn">
+                            Edit
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">
+                        No Guest Houses registered yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

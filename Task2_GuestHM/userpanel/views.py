@@ -25,7 +25,7 @@ from .forms import IssueForm
 @login_required
 def user_dashboard(request):
 
-    guest_house = GuestHouse.objects.first()
+    guest_houses = GuestHouse.objects.all().order_by('-id')
 
     beds = Bed.objects.all().select_related(
         'assigned_to',
@@ -39,7 +39,7 @@ def user_dashboard(request):
     ).order_by('-reported_at')[:5]
 
     context = {
-        'guest_house': guest_house,
+        'guest_houses': guest_houses,
         'beds': beds,
         'total_beds': beds.count(),
         'available_beds': beds.filter(status='Available').count(),

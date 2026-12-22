@@ -1,0 +1,131 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }}</title>
+
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+    <style>
+        .main {
+            padding: 30px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 750px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .save-btn, .back-btn {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #263849;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background: #777;
+            margin-left: 8px;
+        }
+
+        .errorlist {
+            color: #c0392b;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>GUEST HOUSE</h2>
+    <p class="subtitle">Administration Panel</p>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'employee_list' %}">User Management</a>
+    <a class="active" href="{% url 'guesthouse_list' %}">Guest House</a>
+    <a href="{% url 'bed_list' %}">Bed Management</a>
+    <a href="{% url 'washing_machine_list' %}">Washing Machines</a>
+    <a href="{% url 'cleaning_schedule_list' %}">Kitchen Cleaning</a>
+    <a href="{% url 'admin_issue_list' %}">Issue & Complaint Management</a>
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <h2>{{ title }}</h2>
+
+    <br>
+
+    <div class="form-container">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        {{ field.errors }}
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="save-btn">
+                Save Guest House
+            </button>
+
+            <a href="{% url 'guesthouse_list' %}" class="back-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
