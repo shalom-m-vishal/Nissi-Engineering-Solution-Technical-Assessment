@@ -166,8 +166,7 @@ git clone https://github.com/shalom-m-vishal/Nissi-Engineering-Solution-Technica
 ### Step 2: Navigate to the Task 2 Project Folder
 
 ```bash
-cd Nissi-Engineering-Solution-Technical-Assessment/Task2_GuestHM
-
+cd Nissi-Engineering-Solution-Technical-Assessment/Technical_Assessment_Nissi
 
 ```
 
